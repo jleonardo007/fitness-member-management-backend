@@ -5,8 +5,8 @@ const options: swaggerJsdoc.Options = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'express-ts backend scaffold',
-      version: '1.0.0',
+      title: 'fitness-member-management-backend',
+      version: '0.0.1',
       description: '',
       contact: {
         name: 'API Support',

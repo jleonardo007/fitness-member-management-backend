@@ -57,6 +57,8 @@ module.exports = {
     '^@utils/(.*)$': '<rootDir>/src/utils/$1',
     '^@dtos$': '<rootDir>/src/dtos/index',
     '^@dtos/(.*)$': '<rootDir>/src/dtos/$1',
+    '^@docs$': '<rootDir>/src/docs/swagger.config',
+    '^@docs/(.*)$': '<rootDir>/src/docs/$1',
   },
   setupFilesAfterEnv: ['<rootDir>/tests/setup.ts'],
   testTimeout: 30000,

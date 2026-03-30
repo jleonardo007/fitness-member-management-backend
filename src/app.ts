@@ -6,6 +6,8 @@ import routes from '@routes/index';
 import { errorHandler } from '@middlewares/index';
 import { logger } from '@config/logger';
 import { env } from '@config/environment';
+import swaggerUi from 'swagger-ui-express';
+import swaggerSpec from '@docs/swagger.config';
 
 const app = express();
 
@@ -22,6 +24,11 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+//Swagger docs
+if (env.ENABLE_SWAGGER) {
+  app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+}
 
 // Logging
 app.use((req: Request, _res: Response, next: NextFunction) => {
