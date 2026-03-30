@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn } from 'typeorm';
 
-import { MembershipStatus } from '@appTypes';
+import { MembershipStatus, MembershipDuration } from '@appTypes';
 import { User, Plan } from '@entities';
 
 @Entity()
@@ -28,6 +28,13 @@ export class Membership {
 
   @Column({ type: 'int', default: 0 })
   checkinCount: number;
+
+  @Column({
+    type: 'varchar',
+    length: 50,
+    default: MembershipDuration.MONTHLY,
+  })
+  duration: MembershipDuration;
 
   @ManyToOne(() => User, (user) => user.memberships)
   @JoinColumn({ name: 'member_id' })
