@@ -18,7 +18,7 @@ export const AppDataSource = new DataSource({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   namingStrategy: new SnakeNamingStrategy(),
-  synchronize: process.env.NODE_ENV !== 'production',
+  synchronize: false,
   logging: false,
   entities: entityFiles,
   migrations: migrationFiles,
