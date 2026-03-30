@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
+  Index,
 } from 'typeorm';
 
 import { IdentificationType, UserRoles } from '@appTypes';
@@ -15,6 +16,7 @@ export class User {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+  @Index('idx_user_email')
   @Column({
     type: 'varchar',
     length: 255,

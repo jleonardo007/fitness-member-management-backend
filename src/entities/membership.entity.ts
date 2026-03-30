@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, Index } from 'typeorm';
 
 import { MembershipStatus, MembershipDuration } from '@appTypes';
 import { User, Plan } from '@entities';
@@ -40,6 +40,7 @@ export class Membership {
   @JoinColumn({ name: 'member_id' })
   member: User;
 
+  @Index('idx_membership_member')
   @Column({ name: 'member_id' })
   memberId: string;
 
@@ -47,6 +48,7 @@ export class Membership {
   @JoinColumn({ name: 'plan_id' })
   plan: Plan;
 
+  @Index('idx_membership_plan')
   @Column({ name: 'plan_id' })
   planId: string;
 

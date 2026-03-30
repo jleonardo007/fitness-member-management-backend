@@ -7,6 +7,7 @@ import {
   UpdateDateColumn,
   JoinColumn,
   ManyToOne,
+  Index,
 } from 'typeorm';
 
 import { User, Membership } from '@entities';
@@ -20,6 +21,7 @@ export class CheckIn {
   @JoinColumn({ name: 'member_id' })
   member: User;
 
+  @Index('idx_checkin_member')
   @Column({ name: 'member_id' })
   memberId: string;
 
@@ -30,6 +32,7 @@ export class CheckIn {
   @Column({ name: 'membership_id' })
   membershipId: string;
 
+  @Index('idx_checkin_date')
   @Column({ type: 'timestamp' })
   lastCheckin: Date;
 

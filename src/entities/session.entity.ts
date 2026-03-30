@@ -5,6 +5,7 @@ import {
   Column,
   CreateDateColumn,
   JoinColumn,
+  Index,
 } from 'typeorm';
 import { User } from '@entities';
 import { SessionRevokeReason } from '@appTypes';
@@ -18,6 +19,7 @@ export class Session {
   @JoinColumn({ name: 'user_id' })
   user: User;
 
+  @Index('idx_sessions_user')
   @Column({ name: 'user_id' })
   userId: string;
 
