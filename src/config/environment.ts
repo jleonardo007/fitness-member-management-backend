@@ -67,27 +67,14 @@ const envSchema = z.object({
     .transform((val) => val === 'true')
     .pipe(z.boolean())
     .default(true),
-  ENABLE_RATE_LIMITING: z
-    .string()
-    .transform((val) => val === 'true')
-    .pipe(z.boolean())
-    .default(true),
-  ENABLE_CACHING: z
-    .string()
-    .transform((val) => val === 'true')
-    .pipe(z.boolean())
-    .default(true),
-  ENABLE_AUDIT_LOG: z
-    .string()
-    .transform((val) => val === 'true')
-    .pipe(z.boolean())
-    .default(true),
 });
 
 export type Env = z.infer<typeof envSchema>;
 
 export function validateEnv(): Env {
-  dotenv.config();
+  dotenv.config({
+    path: process.env.NODE_ENV === 'test' ? '.env.test' : '.env',
+  });
   const result = envSchema.safeParse(process.env);
 
   if (!result.success) {
