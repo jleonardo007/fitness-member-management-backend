@@ -6,9 +6,16 @@ dotenv.config({ path: path.resolve(__dirname, '../.env.test') });
 import { AppDataSource } from '../src/database/data-source';
 import { runSeeds } from '../src/database/seeds';
 
-export default async () => {
+beforeAll(async () => {
   if (!AppDataSource.isInitialized) {
     await AppDataSource.initialize();
-    await runSeeds();
+    await AppDataSource.runMigrations();
+    await runSeeds(AppDataSource);
   }
-};
+});
+
+afterAll(async () => {
+  if (AppDataSource.isInitialized) {
+    await AppDataSource.destroy();
+  }
+});

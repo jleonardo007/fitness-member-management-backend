@@ -48,15 +48,6 @@ describe('Membership endpoints', () => {
   });
 
   afterAll(async () => {
-    await AppDataSource.query(`
-    TRUNCATE TABLE
-      user_sessions,
-      membership,
-      plan,
-      "user"
-    RESTART IDENTITY CASCADE
-  `);
-
     if (AppDataSource.isInitialized) {
       await AppDataSource.destroy();
     }
