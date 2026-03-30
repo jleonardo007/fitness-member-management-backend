@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   '*.ts': (filenames) => [
     `eslint --fix --max-warnings=0 ${filenames.join(' ')}`,
     'tsc --noEmit --project tsconfig.dev.json',

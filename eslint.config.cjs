@@ -5,23 +5,19 @@ const prettierPlugin = require('eslint-plugin-prettier');
 const globals = require('globals');
 
 module.exports = tseslint.config(
-  // Ignored files
   {
     ignores: [
-      'eslint.config.js',
+      'eslint.config.cjs',
       'jest.config.js',
-      '.lintstagedrc.js',
-      'commitlint.config.js',
+      'lint-staged.config.cjs',
+      'commitlint.config.cjs',
       'dist/**',
       'node_modules/**',
       'coverage/**',
     ],
   },
-
   js.configs.recommended,
-  ...tseslint.configs.recommended, // No type-checking, fast
-
-  // TypeScript files
+  ...tseslint.configs.recommended,
   {
     files: ['src/**/*.ts', 'scripts/**/*.ts', 'tests/**/*.ts'],
     languageOptions: {
@@ -52,21 +48,15 @@ module.exports = tseslint.config(
           caughtErrorsIgnorePattern: '^_',
         },
       ],
-
-      // General rules
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'no-debugger': 'error',
       'no-duplicate-imports': 'error',
       'no-unused-expressions': 'error',
       'prefer-const': 'error',
       'no-var': 'error',
-
-      // Prettier
       'prettier/prettier': ['error', { endOfLine: 'auto' }],
     },
   },
-
-  // Migrations and seeds — relaxed rules
   {
     files: ['src/database/migrations/**/*.ts', 'src/database/seeds/**/*.ts'],
     rules: {
@@ -74,8 +64,6 @@ module.exports = tseslint.config(
       'no-console': 'off',
     },
   },
-
-  // Tests — relaxed rules
   {
     files: ['tests/**/*.ts'],
     rules: {
@@ -83,7 +71,5 @@ module.exports = tseslint.config(
       'no-console': 'off',
     },
   },
-
   prettierConfig
 );
-
