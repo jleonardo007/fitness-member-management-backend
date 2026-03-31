@@ -27,8 +27,42 @@ This is the backend for a fitness membership management system.
    - Run`npm migration:test:run` to apply migrations in test DB
    - Run`npm test:integration` to test the membership flow.
 
+### Use a rest client to login as an admin and create a manager
+
+POST `/sign-in`
+
+```json
+// Body
+// Seeded admin
+{
+  "email": "admin_dev@fitness.com",
+  "password": "Admin_dev1234!"
+}
+```
+
+POST `/create-manager`
+
+```json
+// Body
+{
+  "email": "manager@fitness.com",
+  "firstName": "Levi",
+  "lastName": "Ackerman",
+  "identificationType": "dni",
+  "role": "manager",
+  "identificationNumber": "9986938",
+  "password": "Password1234$"
+}
+```
+
+Then login with the manager credentials into the FE app
+
 ### Migrations
 
 You can add a new migration with `npm run migration:generate --name migration-name` or `npm run migration:create --name migration-name` to create a manual migration
 
 > This repo uses this [Node.js/TypeScript scaffold](https://github.com/jleonardo007/nodejs-postgresql-scaffold)
+
+```
+
+```
