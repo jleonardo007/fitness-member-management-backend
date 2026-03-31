@@ -1,7 +1,7 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-export class AddIndexes1774904774947 implements MigrationInterface {
-  name = 'AddIndexes1774904774947';
+export class AddIndexes1774915780407 implements MigrationInterface {
+  name = 'AddIndexes1774915780407';
 
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`CREATE INDEX "idx_sessions_user" ON "user_sessions" ("user_id") `);
