@@ -1,7 +1,7 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-export class AddDurationColumn1774904454532 implements MigrationInterface {
-  name = 'AddDurationColumn1774904454532';
+export class AddDurationColumn1774915632225 implements MigrationInterface {
+  name = 'AddDurationColumn1774915632225';
 
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(
