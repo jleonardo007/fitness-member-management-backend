@@ -14,8 +14,3 @@ export const runSeeds = async (dataSource: typeof AppDataSource = AppDataSource)
   await adminSeed(dataSource);
   logger.info('All seeds executed successfully');
 };
-
-runSeeds().catch((error) => {
-  logger.error('Error running seeds:', error);
-  process.exit(1);
-});

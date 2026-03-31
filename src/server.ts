@@ -8,8 +8,10 @@ import { startJobs } from '@jobs';
 const startServer = async () => {
   try {
     // Init Database
-    await AppDataSource.initialize();
-    logger.info('Database connected successfully');
+    if (!AppDataSource.isInitialized) {
+      await AppDataSource.initialize();
+      logger.info('Database connected successfully');
+    }
 
     // Start cron jobs
     startJobs();

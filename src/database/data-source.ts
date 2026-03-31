@@ -5,7 +5,9 @@ import { DataSource } from 'typeorm';
 import * as dotenv from 'dotenv';
 import { SnakeNamingStrategy } from '@utils';
 
-dotenv.config();
+dotenv.config({
+  path: process.env.NODE_ENV === 'test' ? '.env.test' : '.env',
+});
 
 const entityFiles = globSync(path.join(__dirname, '../entities/**/*.entity.ts'));
 const migrationFiles = globSync(path.join(__dirname, '../database/migrations/**/*.ts')).sort(); // Sort migrations alphabetically to ensure correct execution order based on timestamp prefix

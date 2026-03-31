@@ -26,6 +26,9 @@ describe('Membership endpoints', () => {
     }
 
     // Lazy imports AFTER DataSource initialization
+    const { runSeeds } = await import('../../src/database/seeds');
+    await runSeeds(AppDataSource);
+
     const appModule = await import('../../src/app');
     app = appModule.default;
 
@@ -51,6 +54,30 @@ describe('Membership endpoints', () => {
     if (AppDataSource.isInitialized) {
       await AppDataSource.destroy();
     }
+  });
+
+  afterEach(async () => {
+    const { AppDataSource } = await import('../../src/database/data-source');
+
+    if (!AppDataSource.isInitialized) return;
+  });
+
+  afterAll(async () => {
+    const { AppDataSource } = await import('../../src/database/data-source');
+
+    if (!AppDataSource.isInitialized) return;
+
+    await AppDataSource.query(`
+    TRUNCATE TABLE
+      check_in,
+      user_sessions,
+      membership,
+      plan,
+      "user"
+    RESTART IDENTITY CASCADE
+  `);
+
+    await AppDataSource.destroy();
   });
 
   describe('POST /assign-membership', () => {
